@@ -1,0 +1,128 @@
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+    container:{
+        backgroundColor:'#D8F0FB',
+        flex:1
+    },
+    infos:{
+        justifyContent:'space-between',
+        alignItems:'center',
+        flexDirection:'row',
+        height:180,
+        marginTop:30
+    },
+    imgDiv:{
+        height:200,
+        width:170,
+        alignItems:'flex-start',
+        marginTop:10,
+        marginLeft:20
+    },
+    IdentifiantDiv:{
+        height: 200,
+        width: 200,  
+        alignItems: 'center',
+        justifyContent: 'flex-end'
+      },
+      
+    img:{
+        marginTop:20,
+        borderWidth:2
+    },
+  modalContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContent: {
+    backgroundColor: 'white',
+    padding: 22,
+    borderRadius: 4,
+    borderColor: 'rgba(0, 0, 0, 0.1)',
+  },
+  modalTitle: {
+    marginBottom: 15,
+    fontSize: 18,
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    padding: 10,
+    borderRadius: 5,
+    width: '100%',
+    marginBottom: 20,
+  },
+  buttonContainer: {
+    flexDirection: 'row',
+  },
+  button: {
+    backgroundColor: '#ff6347',
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 5,
+    marginHorizontal: 10,
+  },
+  buttonText: {
+    color: '#fff',
+    fontWeight: 'bold',
+  },
+  modalContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0,0,0,0.5)'
+    },
+    modalContent: {
+    backgroundColor: '#fff',
+    padding: 20,
+    borderRadius: 5,
+    width: '20%'
+    },
+    modalTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginBottom: 10
+    },
+    input: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 5,
+    padding: 10,
+    marginBottom: 10
+    },
+    buttonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-around'
+    },
+    button: {
+    backgroundColor: '#007AFF',
+    padding: 10,
+    borderRadius: 5,
+    margin: 5
+    },
+    buttonText: {
+    color: '#fff',
+    fontSize: 18
+    },
+    matieres: {
+        fontSize: 14,
+        marginTop: 5,
+        color: '#888',
+        fontStyle: 'italic'
+      },
+      profile: {
+        margin: 10,
+        alignItems: 'flex-start',
+      },
+      profilePicture: {
+        width: 100,
+        height: 100,
+        borderRadius: 50,
+      },
+      
+});
+
+export default styles;
