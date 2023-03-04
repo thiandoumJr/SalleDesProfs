@@ -5,7 +5,13 @@ const styles= StyleSheet.create({
 
     container:{
         backgroundColor:'#D8F0FB',
-        flex:1
+        flex:1,
+        alignItems : 'center',
+        justifyContent : 'center',
+
+    },
+    scrollContainer:{
+        marginTop : 50,
     },
     title:{
         fontSize: 28,

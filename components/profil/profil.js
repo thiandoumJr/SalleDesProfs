@@ -1,105 +1,31 @@
-// import React from 'react';
-// import { View, Text, TouchableOpacity, TextInput, StyleSheet ,Modal,Switch,SafeAreaView,ScrollView} from 'react-native';
-// import Feather from 'react-native-vector-icons/Feather';
-// import { styles } from './styles';
-
-// export default class ProfilPage extends React.Component {
-//   constructor(props){
-//     super(props);
-//     this.state={
-//       username:'',
-//       isModalVisibleNom: false,
-//       prenom: '',
-//       nom: '',
-//     };
-//   }
-
-//   toggleModalNom = () => {
-//     this.setState({ isModalVisibleNom: !this.state.isModalVisibleNom });
-//   }
-
-//   handleSubmitNom = () => {
-//     this.toggleModalNom();
-//   }
-
-//   render() {
-//     return (
-//     <SafeAreaView style={styles.container}>
-//         <ScrollView horizontal={false}>
-//             <View style={styles.infos} >
-//                 <View style={{flexDirection:"row"}}>
-//                     <View>
-//                     <Text style={{fontWeight:'bold',fontSize:15,color:'black'}}>
-//                     {/* {this.state.prenom} {this.state.nom} */}
-//                     Mouhamed Bensouda
-//                     </Text>
-//                     <TouchableOpacity onPress={this.toggleModalNom}>
-//                     <Feather name="edit-2" size={15} color="black" style={{marginLeft:10}}/>
-//                     </TouchableOpacity>
-//                     <Modal visible={this.state.isModalVisibleNom} animationType="slide" transparent={true}>
-//                     <View style={styles.modalContainer}>
-//                         <View style={styles.modalContent}>
-//                         <Text style={styles.modalTitle}>Modifier le nom</Text>
-//                         <TextInput style={styles.input} value={this.state.prenom} onChangeText={(text) => this.setState({ prenom: text })} placeholder="Prénom"/>
-//                         <TextInput style={styles.input} value={this.state.nom} onChangeText={(text) => this.setState({ nom: text })} placeholder="Nom"/>
-//                         <View style={styles.buttonContainer}>
-//                             <TouchableOpacity style={styles.button} onPress={this.handleSubmitNom}>
-//                             <Text style={styles.buttonText}>Valider</Text>
-//                             </TouchableOpacity>
-//                             <TouchableOpacity style={styles.button} onPress={this.toggleModalNom}>
-//                             <Text style={styles.buttonText}>Annuler</Text>
-//                             </TouchableOpacity>
-//                         </View>
-//                         </View>
-//                     </View>
-//                     </Modal>
-//                 </View>
-//                 <View>
-//                     <Text style={{fontWeight:'bold',fontSize:15,color:'black'}}>
-//                         Prof Math,physiques,chimies
-//                     </Text>
-//                     <View style={{flexDirection:'row',alignItems:'center',alignContent:'flex-start'}}>
-//                         <Switch style={{marginLeft:-10}}
-//                             value={this.state.estDisponible}
-//                             //onValueChange={()=>this.updateDisponibilite()}
-//                             trackColor={{false : 'red',true:'#42EB33'}}
-//                             thumbColor={this.checked ? 'white' : 'white'}
-//                         />
-//                         {
-//                             this.state.estDisponible==false?
-//                         <View>
-//                             <Text style={{color:'black',fontWeight:'bold',fontSize:15}}>Indisponible</Text>
-//                         </View>
-//                         :
-//                         <View>
-//                             <Text style={{color:'black',fontWeight:'bold',fontSize:15}}>Disponible</Text>
-//                         </View>
-//                         }
-//                         </View>
-//                     </View>
-//                 </View>
-//             </View>
-//         </ScrollView>
-//     </SafeAreaView>
-//     );
-//   }
-// }
-
-
 import React from 'react';
 import { SafeAreaView, ScrollView, View, Text, Switch, TouchableOpacity, Modal, TextInput,Image } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import styles from './styles';
+import Icon  from 'react-native-vector-icons/MaterialCommunityIcons';
+//import DropdownList from '../DropdownList';
+import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { SiGooglemaps } from "react-icons/ai";
+import AddSchool from '../AddSchool';
+import Entypo from 'react-native-vector-icons/Entypo';
+import Footers from '../Footer';
 
 export default class ProfilPage extends React.Component {
+  
   constructor(props) {
     super(props);
     this.state = {
-      username: '',
+      username: '778176455',
       isModalVisibleNom: false,
+      isModalVisibleTel: false,
+      isModalVisibleBio : false,
       prenom: 'Mouhamed',
       nom: 'Bensouda',
       estDisponible: false,
+      idPublic : '29384',
+      quartier_name: 'Point E',
+      bio : "En tant qu'enseignant, j'ai donné des cours pendant six ans a l'école primaire Samba DIACK de Kaolack ,Puis, j'ai fait mon entrée au Lycée Delafoss où j'enseigne les maths depuis 4 ans. J'enseigne aussi dans d'autres écoles"
     };
   }
 
@@ -110,76 +36,27 @@ export default class ProfilPage extends React.Component {
   handleSubmitNom = () => {
     this.toggleModalNom();
   };
+  toggleModalTel = () => {
+    this.setState({ isModalVisibleTel: !this.state.isModalVisibleTel });
+  };
+
+  handleSubmitTel = () => {
+    this.toggleModalTel();
+  };
 
   handleDisponibilite = () => {
     this.setState({ estDisponible: !this.state.estDisponible });
   };
+  toggleModalBio = () => {
+    this.setState({ isModalVisibleBio: !this.state.isModalVisibleBio });
+  };
+
+  handleSubmitBio = () => {
+    this.toggleModalBio();
+  };
 
   render() {
     return (
-        
-//       <SafeAreaView style={styles.container}>
-//         <ScrollView horizontal={false}>
-//         <View style={styles.IdentifiantDiv}>
-//                             <Text style={{fontSize:15,fontWeight:'bold',fontFamily:'monospace',marginTop:10,color:'black'}}>Identifiant Publique</Text>
-//                             <Text style={{fontSize:30,fontFamily:'monospace',fontWeight:'bold',color:'black'}}>255444</Text>
-//     </View>
-//         <View style={styles.infos}>
-//   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-//     <Text style={styles.nom}>
-//       {this.state.prenom} {this.state.nom}
-//     </Text>
-//     <TouchableOpacity onPress={this.toggleModalNom}>
-//         <Feather name="edit-2" size={15} color="black" style={{ marginLeft: 10 }} />
-//     </TouchableOpacity>
-//     <Switch
-//       style={{ marginLeft: -10 }}
-//       value={this.state.estDisponible}
-//       onValueChange={this.handleDisponibilite}
-//       trackColor={{ false: 'red', true: '#42EB33' }}
-//       thumbColor={this.checked ? 'white' : 'white'}
-//     />
-//     {this.state.estDisponible ? (
-//       <Text style={styles.disponible}>Disponible</Text>
-//     ) : (
-//       <Text style={styles.indisponible}>Indisponible</Text>
-//     )}
-//   </View>
-// </View>
-
-//         <Modal visible={this.state.isModalVisibleNom} animationType="slide" transparent={true}>
-//           <View style={styles.modalContainer}>
-//             <View style={styles.modalContent}>
-//               <Text style={styles.modalTitle}>Modifier le nom</Text>
-//               <TextInput
-//                 style={styles.input}
-//                 value={this.state.prenom}
-//                 onChangeText={(text) => this.setState({ prenom: text })}
-//                 placeholder="Prénom"
-//               />
-//               <TextInput
-//                 style={styles.input}
-//                 value={this.state.nom}
-//                 onChangeText={(text) => this.setState({ nom: text })}
-//                 placeholder="Nom"
-//               />
-//               <View style={styles.buttonContainer}>
-//                 <TouchableOpacity style={styles.button} onPress={this.handleSubmitNom}>
-//                   <Text style={styles.buttonText}>Valider</Text>
-//                 </TouchableOpacity>
-//                 <TouchableOpacity style={styles.button} onPress={this.toggleModalNom}>
-//                   <Text style={styles.buttonText}>Annuler</Text>
-//                 </TouchableOpacity>
-//               </View>
-//             </View>
-//           </View>
-//         </Modal>
-//         <View>
-//               <Text style={styles.matieres}>Prof Math, physiques, chimies</Text>
-//          </View>
-                        
-//         </ScrollView>
-//       </SafeAreaView>
 <SafeAreaView style={styles.container}>
   <ScrollView horizontal={false}>
     <View style={styles.profile}>
@@ -195,10 +72,13 @@ export default class ProfilPage extends React.Component {
         </TouchableOpacity>
       </View>
     </View>
+    <View>
+      <Text style={styles.matieres}>Prof Math, physiques, chimies</Text>
+    </View>
     <View style={styles.infos}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <Switch
-          style={{ marginLeft: -10 }}
+          style={{ marginLeft: 0}}
           value={this.state.estDisponible}
           onValueChange={this.handleDisponibilite}
           trackColor={{ false: 'red', true: '#42EB33' }}
@@ -210,9 +90,6 @@ export default class ProfilPage extends React.Component {
           <Text style={styles.indisponible}>Indisponible</Text>
         )}
       </View>
-    </View>
-    <View>
-      <Text style={styles.matieres}>Prof Math, physiques, chimies</Text>
     </View>
 
     <Modal visible={this.state.isModalVisibleNom} animationType="slide" transparent={true}>
@@ -232,17 +109,130 @@ export default class ProfilPage extends React.Component {
             placeholder="Nom"
           />
           <View style={styles.buttonContainer}>
-            <TouchableOpacity style={styles.button} onPress={this.handleSubmitNom}>
-              <Text style={styles.buttonText}>Valider</Text>
-            </TouchableOpacity>
             <TouchableOpacity style={styles.button} onPress={this.toggleModalNom}>
               <Text style={styles.buttonText}>Annuler</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.button} onPress={this.handleSubmitNom}>
+              <Text style={styles.buttonText}>Valider</Text>
             </TouchableOpacity>
           </View>
         </View>
       </View>
     </Modal>
+    {/* <View >
+        <Text style={{fontSize:15,fontWeight:'bold',fontFamily:'monospace',marginTop:10,color:'black'}}>Identifiant Publique</Text>
+        <Text style={{fontSize:30,fontFamily:'monospace',fontWeight:'bold',color:'black'}}>{this.state.idPublic}</Text>
+    </View> */}
+    <View style={{flexDirection:'row',alignItems:'center', marginTop:20}}>
+      <Icon name='phone' style={{marginRight:5,marginLeft:10,color:'black',fontSize:25}}/>
+      <Text style={{color:'black',fontSize:15,fontWeight:'bold',fontFamily:'monospace'}}>
+          Telephone
+      </Text>
+      <TouchableOpacity onPress={this.toggleModalTel}>
+          <Feather name="edit-2" size={15} color="black" style={{ marginLeft: 10 }} />
+        </TouchableOpacity>
+    </View>
+    <View style={{width:'98%',marginLeft:10,height:30,backgroundColor:'white',alignContent:'center'}}>
+      <Text style={{color:'black',fontSize:15,marginLeft:10,marginTop:5}}>{this.state.username}</Text>
+    </View>
+    <Modal visible={this.state.isModalVisibleTel} animationType="slide" transparent={true}>
+      <View style={styles.modalContainer}>
+        <View style={styles.modalContent}>
+          <Text style={styles.modalTitle}>Modifier le numéro</Text>
+          <TextInput
+            style={styles.input}
+            value={this.state.username}
+            onChangeText={(text) => this.setState({ username: text })}
+            placeholder="Numéro"
+          />
+          <View style={styles.buttonContainer}>
+            <TouchableOpacity style={styles.button} onPress={this.toggleModalTel}>
+              <Text style={styles.buttonText}>Annuler</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.button} onPress={this.handleSubmitTel}>
+              <Text style={styles.buttonText}>Valider</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
+    </Modal>
+    <View style={{flexDirection:'row',alignItems:'center',marginTop:15}}>
+      <FontAwesome5 name="home" style={{marginRight:10,marginLeft:10,color:'black',fontSize:20}}/>
+      <Text style={{fontWeight:'bold',fontSize:15,color:'black',fontFamily:'monospace'}}>Adresse</Text>
+    </View>
+    {/* <View style={{flexDirection:'row',alignItems:'center'}}>
+       <DropdownList/>
+      <DropdownList/> 
+      <DropdownList/>
+    </View>  */}
+    <View>
+      <View style={{flexDirection:'row',alignItems:'center',marginTop:30}}>
+        <AntDesign name='enviroment' style={{fontSize:20 ,color:'black',marginLeft:10}}/>
+        <Text style={{marginLeft:10,fontFamily:'monospace',fontSize:15,fontWeight:'bold',color:'black'}}>Localisation</Text>
+      </View>
+      <TouchableOpacity onPress={() => navigation.navigate('Map')}>
+        <Text style={{marginLeft:15,textDecorationLine:'underline'}}>Voir ma position sur la carte</Text>
+      </TouchableOpacity>
+      {/* <View>
+        <SiGooglemaps />
+      </View> */}
+    </View>
+    {/* Ici on pourra ajouter les etablissements frequenter par le prof */}
+    <View style={{marginTop:20}}>
+      <AddSchool />
+    </View>
+    {/* Modification Bio prof */}
+      <View style={{width:'100%',height:30,flexDirection:'row',alignItems:'center',marginTop:20}}>
+    {/* Button avec icon modify pour update le bio en passant l'identifiant du prof*/}
+    <TouchableOpacity onPress={this.toggleModalBio} style={{position: 'absolute', right: 10}}>
+        <Feather name="edit-2" size={15} color="black" />
+    </TouchableOpacity>
+    <Entypo name='briefcase' style={{color:'black' ,fontSize:25}}/>
+    <Text style={{color:'black',fontSize:15,fontWeight:'bold',fontFamily:'monospace', marginLeft: 10}}>
+      Parcours
+    </Text>
+    {/* Afficher le Bio du prof  */}
+  </View>
+  <View style={{ width: '100%', backgroundColor: 'white', paddingVertical: 5 }}>
+    <Text style={{ color: 'black', fontSize: 15, marginLeft: 10 }}>{this.state.bio}</Text>
+  </View>
+  <Modal visible={this.state.isModalVisibleBio} animationType="slide" transparent={true}>
+  <View style={styles.modalContainer}>
+    <View style={styles.modalContentBio}>
+      <Text style={styles.modalTitleBio}>Modifier la Bio</Text>
+      
+      <TextInput
+        style={styles.inputBio}
+        value={this.state.bio}
+        onChangeText={(text) => this.setState({ bio: text })}
+        placeholder="Bio"
+        multiline={true}
+        numberOfLines={4}
+      />
+    
+      <View style={styles.buttonContainerBio}>
+        <TouchableOpacity style={styles.buttonBio} onPress={this.toggleModalBio}>
+          <Text style={styles.buttonTextBio}>Annuler</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.buttonBio} onPress={this.handleSubmitBio}>
+          <Text style={styles.buttonTextBio}>Valider</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  </View>
+</Modal>
+
+
   </ScrollView>
+  <Footers
+    iconName1="chalkboard-teacher" 
+    iconName2="account" 
+    iconName3="settings-input-component"
+    type1="AntDesign"
+    type2="FontAwesome5"
+    type3="MaterialIcons"
+    itemIdCours={1}
+  />
 </SafeAreaView>
 
     );

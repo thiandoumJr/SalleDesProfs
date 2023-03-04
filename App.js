@@ -6,6 +6,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import ProfilPage from './components/profil/profil';
 import LoginScreen from './components/connexion';
 import InscriptionScreen from './components/inscription';
+import MesCours from './components/Mescours';
 const Stack = createNativeStackNavigator();
 
 
@@ -14,10 +15,17 @@ const App = () => {
   return (
         <NavigationContainer>
           <Stack.Navigator>
-          <Stack.Screen name='LoginScreen' component={LoginScreen} options={{ headerShown: false }} />
+            {/* page Mes Cours */}
+            <Stack.Screen 
+                  name='MesCoursScreen' component={MesCours} options={{ headerShown: false}}>
+            </Stack.Screen>
+            {/* Page profile prof */}
             <Stack.Screen 
                   name='ProfilScreen' component={ProfilPage} options={{ headerShown: false}}>
             </Stack.Screen>
+            {/* Page inscription */}
+          <Stack.Screen name='LoginScreen' component={LoginScreen} options={{ headerShown: false }} />
+          {/* Page connexion */}
             <Stack.Screen name='InscriptionScreen' component={InscriptionScreen} options={{ headerShown: false}}/>
           </Stack.Navigator>
         </NavigationContainer>

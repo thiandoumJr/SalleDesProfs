@@ -114,7 +114,7 @@ export default function LoginScreen({ navigation }) {
               titleStyle={styles.buttonTitle}
             />
             <TouchableOpacity onPress={() => {navigation.navigate('InscriptionScreen')}}>
-              <Text style={styles.signupText}>S'inscrire si vous n'avez pas de compte</Text>
+              <Text style={styles.signupText}>Mot de passe oublié ?</Text>
             </TouchableOpacity>
           </View>
         </ScrollView>
