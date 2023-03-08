@@ -11,7 +11,7 @@ const styles= StyleSheet.create({
 
     },
     scrollContainer:{
-        marginTop : 50,
+        
     },
     title:{
         fontSize: 28,

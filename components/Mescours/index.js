@@ -2,21 +2,24 @@ import React, { Component } from 'react';
 import { SafeAreaView, View, Text, TextInput, TouchableOpacity, ScrollView, FlatList } from 'react-native';
 import { AntDesign, Ionicons } from '@expo/vector-icons';
 import Styles from './styles';
-import Footers from '../Footer';
+import Footer from '../Footer';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Feather from 'react-native-vector-icons/Feather';
+import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import Foundation from 'react-native-vector-icons/Foundation';
 
 
 export default class MesCours extends Component {
   state = {
     search: '',
     dataSource: [
-      { cours: 'Mathématiques', type: 'à la maison', heure: '17h-18h', dispo: 'Disponible',id:'1' },
-      { cours: 'Physique', type: 'à la maison', heure: '16h-18h', dispo: 'Disponible' ,id:'2'},
-      { cours: 'Anglais', type: 'en ligne', heure: '14h-16h', dispo: 'Indisponible',id:'3' },
-      { cours: 'Français', type: 'à la maison', heure: '10h-12h', dispo: 'Indisponible' ,id:'4'},
-      { cours: 'Histoire', type: 'en classe', heure: '8h-10h', dispo: 'Disponible',id:'5' },
-      { cours: 'Chimie', type: 'en ligne', heure: '12h-14h', dispo: 'Disponible',id:'6' },
+      { cours: 'Mathématiques', type: 'à la maison', heure: '17h-18h', dispo: 'Disponible',id:'1',salaireMensuel :'70000',priseEnChargeEnfants :'oui',classe : 'terminal'},
+      { cours: 'Physique', type: 'à la maison', heure: '16h-18h', dispo: 'Disponible' ,id:'2',salaireMensuel :'50000',priseEnChargeEnfants :'oui',classe : 'terminal'},
+      { cours: 'Anglais', type: 'en ligne', heure: '14h-16h', dispo: 'Indisponible',id:'3',salaireMensuel :'30000' ,priseEnChargeEnfants :'non',classe : 'terminal'},
+      { cours: 'Français', type: 'à la maison', heure: '10h-12h', dispo: 'Indisponible' ,id:'4',salaireMensuel :'40000',priseEnChargeEnfants :'non',classe : 'terminal'},
+      { cours: 'Histoire', type: 'en classe', heure: '8h-10h', dispo: 'Disponible',id:'5',salaireMensuel :'80000' ,priseEnChargeEnfants :'oui',classe : 'terminal'},
+      { cours: 'Chimie', type: 'en ligne', heure: '12h-14h', dispo: 'Disponible',id:'6' ,salaireMensuel :'60000' ,priseEnChargeEnfants :'non',classe : 'terminal'},
     ],
     filteredDataSource: [],
   };
@@ -136,32 +139,96 @@ export default class MesCours extends Component {
                         )}
                         <Text style={Styles.itemOffreLabel}>{item.dispo}</Text>
                         <Text style={Styles.itemValue}>#{item.id}</Text>
-                        <TouchableOpacity onPress={this.toggleModalTel}>
-                            <Feather name="edit-2" size={15} color="black" style={{ }} />
+                        <TouchableOpacity onPress={() => this.props.navigation.navigate('ModificationCours', {data: item})}>
+                          <Feather name="edit-2" size={15} color="black" style={{ }} />
                         </TouchableOpacity>
+
                     </View>
 
-                     <Text style={Styles.itemTitle}>{item.cours}</Text>
-                    <View style={Styles.itemDetailsContainer}>
-                        <View style={Styles.itemDetail}>
-                            <Text style={Styles.itemLabel}>Type:</Text>
-                            <Text style={Styles.itemValue}>{item.type}</Text>
-                         </View>
-                         <View style={Styles.itemDetail}>
-                              <Text style={Styles.itemLabel}>Heure:</Text>
-                               <Text style={Styles.itemValue}>{item.heure}</Text>
+                    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',flex:1,width:'100%'}}>
+
+                        {/* View Niveau */}
+                        <View style={{flexDirection:'column',alignContent:'center',marginLeft:5,marginTop:25}}>
+                            <View style={{flexDirection:'row',alignItems:'center'}}>
+                                <FontAwesome size={18} name='graduation-cap'color={'black'}/>
+                                <Text style={{color:'black',fontSize:15}}>
+                                    Niveaux
+                                </Text>
+                            </View>
+                            <View style={{width:170,backgroundColor:'#D8F0FB',borderRadius:5,borderWidth:1,marginTop:10}}>
+                                <FlatList
+                                    data={[
+                                        {type: 'Terminal'},
+                                        {type: 'Première'},
+                                        {type: 'Seconde'}
+                                    ]}
+                                    renderItem={({ item }) => (
+                                        <View style={{flexDirection: 'row', alignItems: 'center', marginLeft: 10}}>
+                                        <View style={{width: 10, height: 10, borderRadius: 5, backgroundColor: '#000', marginRight: 10}} />
+                                        <Text>{item.type}</Text>
+                                        </View>
+                                    )}
+                                    keyExtractor={(item,index) => index.toString()}
+                                />
+
+                            </View>
                         </View>
-                    </View>
-                    <View style={Styles.itemDetailsContainer}>
-                        <View style={Styles.itemDetail}>
-                            <Text style={Styles.itemLabel}>Type:</Text>
-                            <Text style={Styles.itemValue}>{item.type}</Text>
+                        {/* View Horaire */}
+                        <View style={{flexDirection:'column',alignContent:'center'}}>
+                            <View style={{flexDirection:'row',alignItems:'center'}}>
+                                <Foundation name='calendar' size={25} style={{color:'black',}} />
+                                <Text style={{color:'black',fontSize:20}}>Horaire</Text>
+                            </View>
+                            <View style={{backgroundColor:'#D8F0FB',borderWidth:1,borderRadius:10,marginLeft:10}}>
+                                <View style={{flexDirection: 'row', alignItems: 'center', alignContent:'center',justifyContent:'center',marginLeft:10}}>
+                                    <View style={{width: 5, height: 5, borderRadius: 2.5, backgroundColor: '#000',marginRight:10}} />
+                                    <Text style={{marginRight:10}}>{item.heure}</Text>
+                                </View>
+                            </View>
                          </View>
-                         <View style={Styles.itemDetail}>
-                              <Text style={Styles.itemLabel}>Heure:</Text>
-                               <Text style={Styles.itemValue}>{item.heure}</Text>
-                        </View>
+
+
                     </View>
+                     {/* View prise en charge et mensualite */}
+                        <View style={{marginTop:20 ,flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}>
+                            {/* View prise en charge */}
+                            <View style={{flexDirection:'column',marginLeft:10}}>
+                                <Icon name='human-male-child' size={25} color={'black'}/>
+                                <View style={{flexDirection:'row',alignItems:'center'}}>
+                                    <View style={{flexDirection:'column',alignItems:'flex-start'}}>
+                                        <Text style={{color:'black',}}>
+                                            Prise en charge
+                                        </Text>
+                                        <Text style={{color:'black',}}>
+                                            de tous les enfants
+                                        </Text>
+                                    </View>
+                                    
+                                    <View style={Styles.viewPriseEnChargeEnfant}>
+                                        <Text style={{color:'black'}}>
+                                            {item.priseEnChargeEnfants}
+                                        </Text>
+                                    </View>
+                                </View>
+                            </View>
+
+                            {/* View mensualite */}
+                            <View style={{flexDirection:'column',alignItems:'flex-end',marginRight:0}}>
+                                <View style={{flexDirection:'row',alignItems:'center',marginBottom:5}}>
+                                    <FontAwesome5 name='coins' size={25} color={'black'}/>
+                                    <Text style={{marginLeft:5,color:'black'}}>
+                                        Mensualite
+                                    </Text>
+                                </View>
+                                <View style={Styles.viewSalaireMensuel}>
+                                    <Text style={{color:'black'}}>
+                                        {item.salaireMensuel} Fcfa
+                                    </Text>
+                                </View>
+                            </View>
+                    </View>
+                    
+                    
                 </View>
                 )}
                 keyExtractor={(item, index) => index.toString()}
@@ -171,14 +238,15 @@ export default class MesCours extends Component {
             </View>
           </View>
         </ScrollView>
-        <Footers
-          iconName1="chalkboard-teacher"
-          iconName2="account"
-          iconName3="settings-input-component"
-          type1="AntDesign"
-          type2="FontAwesome5"
-          type3="MaterialIcons"
-        />
+        <Footer
+         iconName1="book" 
+         iconName2="account"
+          iconName3="login" 
+            type1="solid" 
+            type2="outline" 
+            type3="outlined"
+             
+              />
       </SafeAreaView>
     );
   }   

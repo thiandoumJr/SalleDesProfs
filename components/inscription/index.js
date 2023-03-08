@@ -43,7 +43,7 @@ export default function InscriptionScreen({ navigation }) {
             />
             <Input
               placeholder="Numéro de téléphone"
-              leftIcon={{ type: 'font-awesome', name: 'phone' }}
+              leftIcon={{ type: 'font-awesome', name: 'phone' }}j 
               value={telephone}
               onChangeText={(text) => setTelephone(text)}
               keyboardType="phone-pad"

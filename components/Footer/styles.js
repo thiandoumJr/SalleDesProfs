@@ -9,7 +9,9 @@ const styles=StyleSheet.create({
         borderTopColor:'black',
         flexDirection:'row',
         alignItems:'center',
-        alignContent:'space-between'
+        alignContent:'space-between',
+        justifyContent :'space-between',
+
     }
 });
 export default styles;

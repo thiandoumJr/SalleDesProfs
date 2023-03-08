@@ -7,6 +7,7 @@ import ProfilPage from './components/profil/profil';
 import LoginScreen from './components/connexion';
 import InscriptionScreen from './components/inscription';
 import MesCours from './components/Mescours';
+import ModificationCours from './components/ModificationCours';
 const Stack = createNativeStackNavigator();
 
 
@@ -18,6 +19,10 @@ const App = () => {
             {/* page Mes Cours */}
             <Stack.Screen 
                   name='MesCoursScreen' component={MesCours} options={{ headerShown: false}}>
+            </Stack.Screen>
+            {/* page Modification des cours */}
+            <Stack.Screen 
+                  name='ModificationCours' component={ModificationCours} options={{ headerShown: false}}>
             </Stack.Screen>
             {/* Page profile prof */}
             <Stack.Screen 

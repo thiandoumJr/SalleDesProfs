@@ -97,7 +97,8 @@ const Styles=StyleSheet.create({
         backgroundColor:'#D8F0FB',
         borderWidth:1,
         borderRadius:10,
-        alignItems:'center'
+        alignItems:'center',
+        marginLeft: 10,
     },
     viewSalaireMensuel:{
         width:80,
@@ -181,7 +182,16 @@ const Styles=StyleSheet.create({
       disponibilite :{
         flexDirection :'row',
         marginLeft :50,
-      }
+      },
+      viewSalaireMensuel:{
+        width:80,
+        height:26,
+        backgroundColor:'#D8F0FB',
+        borderWidth:1,
+        borderRadius:10,
+        alignItems:'center',
+        
+    },
       
 });
 export default Styles;
