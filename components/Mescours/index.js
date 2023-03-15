@@ -177,7 +177,7 @@ export default class MesCours extends Component {
                         <View style={{flexDirection:'column',alignContent:'center'}}>
                             <View style={{flexDirection:'row',alignItems:'center'}}>
                                 <Foundation name='calendar' size={25} style={{color:'black',}} />
-                                <Text style={{color:'black',fontSize:20}}>Horaire</Text>
+                                <Text style={{color:'black',fontSize:20,marginLeft:5}}>Horaire</Text>
                             </View>
                             <View style={{backgroundColor:'#D8F0FB',borderWidth:1,borderRadius:10,marginLeft:10}}>
                                 <View style={{flexDirection: 'row', alignItems: 'center', alignContent:'center',justifyContent:'center',marginLeft:10}}>

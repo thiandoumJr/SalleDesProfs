@@ -10,6 +10,7 @@ import { SiGooglemaps } from "react-icons/ai";
 import AddSchool from '../AddSchool';
 import Entypo from 'react-native-vector-icons/Entypo';
 import Footers from '../Footer';
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 export default class ProfilPage extends React.Component {
   
@@ -91,6 +92,7 @@ export default class ProfilPage extends React.Component {
         )}
       </View>
     </View>
+    
 
     <Modal visible={this.state.isModalVisibleNom} animationType="slide" transparent={true}>
       <View style={styles.modalContainer}>
@@ -128,6 +130,9 @@ export default class ProfilPage extends React.Component {
       <Text style={{color:'black',fontSize:15,fontWeight:'bold',fontFamily:'monospace'}}>
           Telephone
       </Text>
+      <View >
+      <Ionicons name="md-checkmark-circle" size={32} color="green" />
+     </View>
       <TouchableOpacity onPress={this.toggleModalTel}>
           <Feather name="edit-2" size={15} color="black" style={{ marginLeft: 10 }} />
         </TouchableOpacity>
