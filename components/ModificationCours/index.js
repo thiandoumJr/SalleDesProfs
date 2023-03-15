@@ -13,6 +13,7 @@ import Description from './Description/description';
 import Cat_Mat from './Categorie/Cat_Mat';
 import CollegeClassesScreen from './Niveaux';
 import Lycee from './Niveaux/lycee';
+import AvailabilityPicker from './Days';
 
 
 class ModificationCours extends React.Component {
@@ -86,6 +87,30 @@ class ModificationCours extends React.Component {
             </View>
             <CollegeClassesScreen />
             <Lycee />
+            <AvailabilityPicker />
+            <View style={{ marginTop: 20 ,justifyContent:'center' }}>
+              <View style={{flexDirection:'row',alignItems:'center',marginBottom:5}}>
+                  <FontAwesome5 name='coins' size={25} color={'black'}/>
+                  <Text style={{marginLeft:5,color:'black'}}>
+                      Mensualite
+                  </Text>
+              </View>
+              <TextInput
+                defaultValue="50000"
+                style={{
+                  height: 40,
+                  borderColor: 'black',
+                  borderWidth: 1,
+                  borderRadius: 5,
+                  padding: 10,
+                  width: 100,
+                  textAlign: 'center',
+                  backgroundColor: '#D8F0FB',
+                }}
+                keyboardType="numeric"
+                onChangeText={text => console.log(text)}
+              />
+            </View>
           </View>
         </ScrollView>
 
