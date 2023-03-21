@@ -48,7 +48,7 @@ const Footer = ({ iconName1, iconName2, iconName3, type1, type2, type3, itemIdCo
         <Icon name={iconName2} type={type2} size={30} style={{ }} />
         <Text style={{ textAlign: 'center' }}>Profil</Text>
       </TouchableOpacity>
-      <TouchableOpacity onPress={() => navigation.navigate('MesCoursScreen')}>
+      <TouchableOpacity onPress={() => navigation.navigate('InscriptionScreen')}>
         <MaterialIcon name={iconName3} type={type3} size={30} style={{ }} />
         <Text style={{ textAlign: 'center' }}>Connexion</Text>
       </TouchableOpacity>

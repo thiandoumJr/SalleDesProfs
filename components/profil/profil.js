@@ -11,6 +11,7 @@ import AddSchool from '../AddSchool';
 import Entypo from 'react-native-vector-icons/Entypo';
 import Footers from '../Footer';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import ProfilePicture from './PhotoProfile';
 
 export default class ProfilPage extends React.Component {
   
@@ -60,9 +61,11 @@ export default class ProfilPage extends React.Component {
     return (
 <SafeAreaView style={styles.container}>
   <ScrollView horizontal={false}>
-    <View style={styles.profile}>
+    {/* <View style={styles.profile}>
       <Image source={{ uri: 'https://via.placeholder.com/150' }} style={styles.profilePicture} />
-    </View>
+    </View> */}
+    {/* pour changer la photo  */}
+    <ProfilePicture />
     <View style={styles.infos}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <Text style={styles.nom}>
@@ -198,7 +201,7 @@ export default class ProfilPage extends React.Component {
     </Text>
     {/* Afficher le Bio du prof  */}
   </View>
-  <View style={{ width: '100%', backgroundColor: 'white', paddingVertical: 5 }}>
+  <View style={{ width: '100%', backgroundColor: 'white', paddingVertical: 5 ,marginBottom:20}}>
     <Text style={{ color: 'black', fontSize: 15, marginLeft: 10 }}>{this.state.bio}</Text>
   </View>
   <Modal visible={this.state.isModalVisibleBio} animationType="slide" transparent={true}>

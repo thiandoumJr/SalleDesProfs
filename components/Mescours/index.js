@@ -227,6 +227,13 @@ export default class MesCours extends Component {
                                 </View>
                             </View>
                     </View>
+                    <View style={{ flexDirection: 'row', justifyContent: 'flex-end',marginTop:15,marginBottom:-10 }}>
+                      <TouchableOpacity
+                        onPress={() => console.log('Voir le plan du cours')}
+                      >
+                        <Text style={{ color: 'blue',textDecorationLine: 'underline' }}>Voir le plan du cours</Text>
+                      </TouchableOpacity>
+                    </View>
                     
                     
                 </View>
@@ -235,6 +242,25 @@ export default class MesCours extends Component {
             />
 
 
+            </View>
+            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+              <TouchableOpacity
+                style={{
+                  width: 50,
+                  height: 50,
+                  borderRadius: 25,
+                  borderWidth: 2,
+                  borderColor: 'black',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  backgroundColor:'white',
+                  marginTop:20,
+                  marginBottom:20
+                }}
+                // onPress={() => navigation.navigate('NouvellePage')}
+              >
+                <FontAwesome name="plus" size={20} color="black" style={{ lineHeight: 50 }} />
+              </TouchableOpacity>
             </View>
           </View>
         </ScrollView>

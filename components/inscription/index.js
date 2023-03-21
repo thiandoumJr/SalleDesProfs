@@ -3,7 +3,7 @@ import { SafeAreaView, ScrollView, View, Text, TouchableOpacity, ImageBackground
 import { Input, Button } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import styles from './styles';
-
+import { register } from '../../api/auth';
 
 export default function InscriptionScreen({ navigation }) {
   const [prenom, setPrenom] = useState('');
@@ -12,9 +12,14 @@ export default function InscriptionScreen({ navigation }) {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleInscription = () => {
-    // handle inscription logic here
-  }
+  const handleInscription = async () => {
+    try {
+      const response = await register(prenom, nom, telephone, password);
+      console.log('Inscription réussie : ', response);
+    } catch (error) {
+      console.error('Erreur d\'inscription : ', error);
+    }
+  };
 
   const toggleShowPassword = () => {
     setShowPassword(!showPassword);

@@ -60,7 +60,7 @@ class AvailabilityPicker extends Component {
                 ))}
               </Picker>
             </View>
-            <View style={{ width: 50 }}>
+            <View style={{ width: 60 }}>
               <Text style={{ marginRight: 5 }}>De :</Text>
               <Picker
                 selectedValue={item.startTime}
@@ -76,7 +76,7 @@ class AvailabilityPicker extends Component {
                 ))}
               </Picker>
             </View>
-            <View style={{ width: 50 }}>
+            <View style={{ width: 60 }}>
               <Text style={{ marginRight: 5 }}>à :</Text>
               <Picker
                 selectedValue={item.endTime}
