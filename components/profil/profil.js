@@ -12,25 +12,33 @@ import Entypo from 'react-native-vector-icons/Entypo';
 import Footers from '../Footer';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import ProfilePicture from './PhotoProfile';
+import { getProfesseurById } from '../../api/api';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default class ProfilPage extends React.Component {
   
   constructor(props) {
     super(props);
     this.state = {
-      username: '778176455',
+      username: '',
       isModalVisibleNom: false,
       isModalVisibleTel: false,
       isModalVisibleBio : false,
-      prenom: 'Mouhamed',
-      nom: 'Bensouda',
+      prenom: '',
+      nom: '',
       estDisponible: false,
-      idPublic : '29384',
-      quartier_name: 'Point E',
-      bio : "En tant qu'enseignant, j'ai donné des cours pendant six ans a l'école primaire Samba DIACK de Kaolack ,Puis, j'ai fait mon entrée au Lycée Delafoss où j'enseigne les maths depuis 4 ans. J'enseigne aussi dans d'autres écoles"
+      idPublic : '',
+      quartier_name: '',
+      bio : ''
     };
   }
-
+  async componentDidMount() {
+    const accessToken = await AsyncStorage.getItem('AccessToken');
+    const id = this.props.route.params.itemId; // Récupération de l'ID du professeur depuis les paramètres de la navigation
+    const profilData = await getProfesseurById(id, accessToken); // Appel à la fonction getProfesseurById avec le token d'authentification
+    console.log(profilData);
+    this.setState({ ...this.state, ...profilData });
+  }
   toggleModalNom = () => {
     this.setState({ isModalVisibleNom: !this.state.isModalVisibleNom });
   };
@@ -168,11 +176,7 @@ export default class ProfilPage extends React.Component {
       <FontAwesome5 name="home" style={{marginRight:10,marginLeft:10,color:'black',fontSize:20}}/>
       <Text style={{fontWeight:'bold',fontSize:15,color:'black',fontFamily:'monospace'}}>Adresse</Text>
     </View>
-    {/* <View style={{flexDirection:'row',alignItems:'center'}}>
-       <DropdownList/>
-      <DropdownList/> 
-      <DropdownList/>
-    </View>  */}
+    
     <View>
       <View style={{flexDirection:'row',alignItems:'center',marginTop:30}}>
         <AntDesign name='enviroment' style={{fontSize:20 ,color:'black',marginLeft:10}}/>
@@ -202,8 +206,9 @@ export default class ProfilPage extends React.Component {
     {/* Afficher le Bio du prof  */}
   </View>
   <View style={{ width: '100%', backgroundColor: 'white', paddingVertical: 5 ,marginBottom:20}}>
-    <Text style={{ color: 'black', fontSize: 15, marginLeft: 10 }}>{this.state.bio}</Text>
-  </View>
+    {this.state.bio ? <Text style={{ color: 'black', fontSize: 15, marginLeft: 10 }}>{this.state.bio}</Text> : <Text style={{ color: 'red', fontSize: 15, marginLeft: 10,textAlign: 'center' }}>Données vides</Text>}
+</View>
+
   <Modal visible={this.state.isModalVisibleBio} animationType="slide" transparent={true}>
   <View style={styles.modalContainer}>
     <View style={styles.modalContentBio}>

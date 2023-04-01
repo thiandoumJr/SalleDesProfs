@@ -16,6 +16,8 @@ const App = () => {
   return (
         <NavigationContainer>
           <Stack.Navigator>
+            {/* Page connexion */}
+            <Stack.Screen name='LoginScreen' component={LoginScreen} options={{ headerShown: false }} />
             {/* page Mes Cours */}
             <Stack.Screen 
                   name='MesCoursScreen' component={MesCours} options={{ headerShown: false}}>
@@ -29,8 +31,6 @@ const App = () => {
                   name='ProfilScreen' component={ProfilPage} options={{ headerShown: false}}>
             </Stack.Screen>
             {/* Page inscription */}
-          <Stack.Screen name='LoginScreen' component={LoginScreen} options={{ headerShown: false }} />
-          {/* Page connexion */}
             <Stack.Screen name='InscriptionScreen' component={InscriptionScreen} options={{ headerShown: false}}/>
           </Stack.Navigator>
         </NavigationContainer>

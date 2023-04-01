@@ -3,19 +3,26 @@ import { SafeAreaView, ScrollView, View, Text, TouchableOpacity, ImageBackground
 import { Input, Button } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import styles from './styles';
-import { register } from '../../api/auth';
+import { registerProfesseur } from '../../api/api';
 
 export default function InscriptionScreen({ navigation }) {
   const [prenom, setPrenom] = useState('');
   const [nom, setNom] = useState('');
-  const [telephone, setTelephone] = useState('');
+  const [username, setTelephone] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [passwordError, setPasswordError] = useState('');
 
   const handleInscription = async () => {
+    // if (password !== confirmPassword) {
+    //   setPasswordError('Les mots de passe ne correspondent pas.');
+    //   return;
+    // }
     try {
-      const response = await register(prenom, nom, telephone, password);
-      console.log('Inscription réussie : ', response);
+      await registerProfesseur(prenom, nom, username, password);
+      console.log('Inscription réussie');
+      navigation.navigate('LoginScreen');
     } catch (error) {
       console.error('Erreur d\'inscription : ', error);
     }
@@ -23,7 +30,15 @@ export default function InscriptionScreen({ navigation }) {
 
   const toggleShowPassword = () => {
     setShowPassword(!showPassword);
-  }
+  };
+
+  const validatePassword = () => {
+    if (password !== confirmPassword) {
+      setPasswordError('Les mots de passe ne correspondent pas.');
+    } else {
+      setPasswordError('');
+    }
+  };
 
   return (
       <SafeAreaView style={styles.container}>
@@ -49,7 +64,7 @@ export default function InscriptionScreen({ navigation }) {
             <Input
               placeholder="Numéro de téléphone"
               leftIcon={{ type: 'font-awesome', name: 'phone' }}j 
-              value={telephone}
+              value={username}
               onChangeText={(text) => setTelephone(text)}
               keyboardType="phone-pad"
               containerStyle={styles.inputContainer}

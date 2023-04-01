@@ -1,72 +1,12 @@
-// import React, { useState } from 'react';
-// import { SafeAreaView, ScrollView, View, Text, TouchableOpacity, ImageBackground } from 'react-native';
-// import { Input, Button } from 'react-native-elements';
-// import Icon from 'react-native-vector-icons/Ionicons';
-// import styles from './styles';
-
-// export default function LoginScreen({ navigation }) {
-//   const [username, setUsername] = useState('');
-//   const [password, setPassword] = useState('');
-//   const [showPassword, setShowPassword] = useState(false);
-
-//   const handleLogin = () => {
-//     // handle login logic here
-//   }
-
-//   const toggleShowPassword = () => {
-//     setShowPassword(!showPassword);
-//   }
-
-//   return (
- 
-//       <SafeAreaView style={styles.container}>
-//         <ScrollView contentContainerStyle={styles.scrollContainer}>
-//           <Text style={styles.title}>Connexion</Text>
-//           <View style={styles.form}>
-//             <Input
-//               placeholder="Numéro de téléphone"
-//               leftIcon={<Icon name="phone-outline" size={24} color="grey" />}
-//               value={username}
-//               onChangeText={(text) => setUsername(text)}
-//               keyboardType="phone-pad"
-//               containerStyle={styles.inputContainer}
-//               inputStyle={styles.input}
-//             />
-//             <Input
-//               placeholder="Mot de passe"
-//               leftIcon={<Icon name="lock-outline" size={24} color="grey" />}
-//               value={password}
-//               onChangeText={(text) => setPassword(text)}
-//               secureTextEntry={!showPassword}
-//               containerStyle={styles.inputContainer}
-//               inputStyle={styles.input}
-//               rightIcon={
-//                 <TouchableOpacity onPress={toggleShowPassword}>
-//                   <Icon name={showPassword ? "eye-outline" : "eye-off-outline"} size={24} color="grey" />
-//                 </TouchableOpacity>
-//               }
-//             />
-//             <Button
-//               title="Se connecter"
-//               onPress={handleLogin}
-//               containerStyle={styles.buttonContainer}
-//               buttonStyle={styles.button}
-//               titleStyle={styles.buttonTitle}
-//             />
-//             <TouchableOpacity onPress={() => {navigation.navigate('InscriptionScreen')}}>
-//               <Text style={styles.signupText}>S'inscrire si vous n'avez pas de compte</Text>
-//             </TouchableOpacity>
-//           </View>
-//         </ScrollView>
-//       </SafeAreaView>
-//   );
-// }
 import React from 'react';
 import { SafeAreaView, ScrollView, View, Text, TouchableOpacity, ImageBackground } from 'react-native';
 import { Input, Button } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
 import styles from './styles';
 import InscriptionScreen from '../inscription';
+import { user_login } from '../../api/api';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Platform } from 'react-native';
 
 
 export default function LoginScreen({ navigation }) {
@@ -74,8 +14,24 @@ export default function LoginScreen({ navigation }) {
   const [password, setPassword] = React.useState('');
   const [showPassword, setShowPassword] = React.useState(false);
 
-  const handleLogin = () => {
-    // handle login logic here
+  async function handleLogin() {
+    try {
+      const response = await user_login(username, password);
+      if (response.access) {
+        if (Platform.OS === 'web') {
+          console.log(response.id);
+          navigation.navigate('ProfilScreen', {itemId:response.id});
+        } else {
+          await AsyncStorage.setItem('AccessToken', response.access);
+          console.log(response.id);
+          navigation.navigate('ProfilScreen', {itemId:response.id});
+        }
+      } else {
+        console.log('Mot de passe ou nom d\'utilisateur incorrect');
+      }
+    } catch (error) {
+      console.error(error);
+    }
   }
 
   return (
