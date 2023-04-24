@@ -212,7 +212,28 @@ export const styles = StyleSheet.create({
           color: '#fff',
           fontWeight: 'bold',
           textAlign: 'center'
-        }
+        },
+        emptyListText: {
+          fontSize: 20,
+          color: 'red',
+          textAlign: 'center',
+          
+          fontStyle: 'italic',
+        },
+        successMessage: {
+          backgroundColor: 'green',
+          color: 'white',
+          textAlign: 'center',
+          paddingTop: 10,
+          paddingBottom: 10,
+        },
+        errorsMessage: {
+          backgroundColor: 'red',
+          color: 'white',
+          textAlign: 'center',
+          paddingTop: 10,
+          paddingBottom: 10,
+        },
         
 });
 

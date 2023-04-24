@@ -1,4 +1,4 @@
-import React from 'react';
+import React , {useEffect }from 'react';
 import { SafeAreaView, ScrollView, View, Text, TouchableOpacity, ImageBackground } from 'react-native';
 import { Input, Button } from 'react-native-elements';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -9,11 +9,18 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 
 
-export default function LoginScreen({ navigation }) {
+export default function LoginScreen({ navigation,route }) {
   const [username, setUsername] = React.useState('');
   const [password, setPassword] = React.useState('');
   const [showPassword, setShowPassword] = React.useState(false);
+  const [errorMessage, setErrorMessage] = React.useState(null); // <-- new state variable
+  const [successMessage, setSuccessMessage] = React.useState(null); // <-- new state variable
 
+  useEffect(() => {
+    if (route.params?.successMessage) {
+      setSuccessMessage(route.params.successMessage);
+    }
+  }, [route.params]);
   async function handleLogin() {
     try {
       const response = await user_login(username, password);
@@ -27,10 +34,11 @@ export default function LoginScreen({ navigation }) {
           navigation.navigate('ProfilScreen', {itemId:response.id});
         }
       } else {
-        console.log('Mot de passe ou nom d\'utilisateur incorrect');
+        setErrorMessage('Mot de passe ou nom d\'utilisateur incorrect'); // <-- set error message
       }
     } catch (error) {
       console.error(error);
+      setErrorMessage('Une erreur est survenue. Veuillez réessayer.'); // <-- set error message
     }
   }
 
@@ -39,6 +47,13 @@ export default function LoginScreen({ navigation }) {
         <ScrollView contentContainerStyle={styles.scrollContainer}>
           <Text style={styles.title}>Connexion</Text>
           <View style={styles.form}>
+          {successMessage && ( // Affichage du message de succès d'inscription
+            <Text style={styles.success}>{successMessage}</Text>
+          )}
+
+          {errorMessage && ( // Affichage du message d'erreur
+            <Text style={styles.error}>{errorMessage}</Text>
+          )}
             <Input
               placeholder="Numéro de téléphone"
               leftIcon={<Icon name="call-outline" size={24} color="grey" />}
@@ -70,7 +85,7 @@ export default function LoginScreen({ navigation }) {
               titleStyle={styles.buttonTitle}
             />
             <TouchableOpacity onPress={() => {navigation.navigate('InscriptionScreen')}}>
-              <Text style={styles.signupText}>Mot de passe oublié ?</Text>
+              <Text style={styles.signupText}>Creer un compte</Text>
             </TouchableOpacity>
           </View>
         </ScrollView>

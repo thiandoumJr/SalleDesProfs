@@ -54,6 +54,23 @@ const styles= StyleSheet.create({
         textDecorationLine: 'underline',
         alignItems: 'center',
     },
+    error: {
+        backgroundColor: 'red',
+        color: 'white',
+        padding: 10,
+        textAlign: 'center',
+      },
+      success :{
+        backgroundColor: 'green',
+        color: 'white',
+        padding: 10,
+        textAlign: 'center',
+      },
+      signupText:{
+        textAlign:'center',
+        marginTop:10,
+        
+      }
 
 });
 

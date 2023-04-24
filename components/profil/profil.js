@@ -14,12 +14,17 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import ProfilePicture from './PhotoProfile';
 import { getProfesseurById } from '../../api/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { updateProfesseur } from '../../api/api';
+import Adresse from './adresse';
 
 export default class ProfilPage extends React.Component {
   
   constructor(props) {
     super(props);
     this.state = {
+      ecoles:[],
+      id: this.props.route.params.itemId, // Initialiser id avec la valeur de params.itemId
+      accessToken: null, // Initialiser accessToken à null
       username: '',
       isModalVisibleNom: false,
       isModalVisibleTel: false,
@@ -29,21 +34,27 @@ export default class ProfilPage extends React.Component {
       estDisponible: false,
       idPublic : '',
       quartier_name: '',
-      bio : ''
+      bio : '',
+      successMessage: '',
+      errorMessage: '',
+      schools: [],
+      adresse:'',
     };
   }
   async componentDidMount() {
     const accessToken = await AsyncStorage.getItem('AccessToken');
     const id = this.props.route.params.itemId; // Récupération de l'ID du professeur depuis les paramètres de la navigation
     const profilData = await getProfesseurById(id, accessToken); // Appel à la fonction getProfesseurById avec le token d'authentification
-    console.log(profilData);
+    console.log('profile data ',profilData);
+
     this.setState({ ...this.state, ...profilData });
-  }
+    }
   toggleModalNom = () => {
     this.setState({ isModalVisibleNom: !this.state.isModalVisibleNom });
   };
 
   handleSubmitNom = () => {
+    this.updatefunction();
     this.toggleModalNom();
   };
   toggleModalTel = () => {
@@ -51,24 +62,56 @@ export default class ProfilPage extends React.Component {
   };
 
   handleSubmitTel = () => {
+    this.updatefunction();
     this.toggleModalTel();
   };
 
   handleDisponibilite = () => {
+    this.updatefunction();
     this.setState({ estDisponible: !this.state.estDisponible });
   };
   toggleModalBio = () => {
     this.setState({ isModalVisibleBio: !this.state.isModalVisibleBio });
   };
 
-  handleSubmitBio = () => {
+  handleSubmitBio (){
+    this.updatefunction();
     this.toggleModalBio();
-  };
-
+  }
+  
+  
+  async updatefunction() {
+    const accessToken = await AsyncStorage.getItem('AccessToken');
+    const id = this.props.route.params.itemId;
+    const data = this.state;
+    try {
+      const updatedProfesseur = await updateProfesseur(id, accessToken, data);
+      this.setState({ successMessage: 'Mise à jour réussie', errorMessage: '' });
+      setTimeout(() => {
+        this.setState({ successMessage: '' });
+      }, 5000); // Afficher le message de succès pendant 5 secondes
+    } catch (error) {
+      console.error(error);
+      this.setState({ successMessage: '', errorMessage: 'Erreur lors de la mise à jour' });
+      setTimeout(() => {
+        this.setState({ errorMessage: '' });
+      }, 5000); // Afficher le message d'erreur pendant 5 secondes
+    }
+  }
   render() {
+    const { id, accessToken,ecoles,adresse } = this.state;
     return (
 <SafeAreaView style={styles.container}>
   <ScrollView horizontal={false}>
+  <View>
+      {this.state.successMessage ? (
+        <Text style={styles.successMessage}>{this.state.successMessage}</Text>
+      ) : null}
+      {this.state.errorMessage ? (
+        <Text style={styles.errorsMessage}>{this.state.errorMessage}</Text>
+      ) : null}
+      {/* Le reste de votre code */}
+    </View>
     {/* <View style={styles.profile}>
       <Image source={{ uri: 'https://via.placeholder.com/150' }} style={styles.profilePicture} />
     </View> */}
@@ -175,6 +218,7 @@ export default class ProfilPage extends React.Component {
     <View style={{flexDirection:'row',alignItems:'center',marginTop:15}}>
       <FontAwesome5 name="home" style={{marginRight:10,marginLeft:10,color:'black',fontSize:20}}/>
       <Text style={{fontWeight:'bold',fontSize:15,color:'black',fontFamily:'monospace'}}>Adresse</Text>
+      <Adresse id={id} accessToken={accessToken} adresse={adresse}/>
     </View>
     
     <View>
@@ -191,7 +235,7 @@ export default class ProfilPage extends React.Component {
     </View>
     {/* Ici on pourra ajouter les etablissements frequenter par le prof */}
     <View style={{marginTop:20}}>
-      <AddSchool />
+      <AddSchool id={id} accessToken={accessToken} ecoles={ecoles} />
     </View>
     {/* Modification Bio prof */}
       <View style={{width:'100%',height:30,flexDirection:'row',alignItems:'center',marginTop:20}}>
@@ -206,8 +250,8 @@ export default class ProfilPage extends React.Component {
     {/* Afficher le Bio du prof  */}
   </View>
   <View style={{ width: '100%', backgroundColor: 'white', paddingVertical: 5 ,marginBottom:20}}>
-    {this.state.bio ? <Text style={{ color: 'black', fontSize: 15, marginLeft: 10 }}>{this.state.bio}</Text> : <Text style={{ color: 'red', fontSize: 15, marginLeft: 10,textAlign: 'center' }}>Données vides</Text>}
-</View>
+    {this.state.bio ? <Text style={{ color: 'black', fontSize: 15, marginLeft: 10 }}>{this.state.bio}</Text> : <Text  style={styles.emptyListText}>Données vides</Text>}
+  </View>
 
   <Modal visible={this.state.isModalVisibleBio} animationType="slide" transparent={true}>
   <View style={styles.modalContainer}>
