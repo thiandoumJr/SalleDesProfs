@@ -268,6 +268,13 @@ export const styles = StyleSheet.create({
                 fontSize: 16,
                 fontWeight: 'bold',
               },
+              emptyListText: {
+                fontSize: 20,
+                color: 'red',
+                textAlign: 'center',
+                
+                fontStyle: 'italic',
+              },
 });
 
 export default styles;

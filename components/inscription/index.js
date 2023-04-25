@@ -22,7 +22,8 @@ export default function InscriptionScreen({ navigation }) {
     try {
       await registerProfesseur(prenom, nom, username, password);
       console.log('Inscription réussie');
-      navigation.navigate('LoginScreen');
+      navigation.navigate('LoginScreen', { successMessage: 'Inscription réussie !' });
+
     } catch (error) {
       console.error('Erreur d\'inscription : ', error);
     }
@@ -91,6 +92,7 @@ export default function InscriptionScreen({ navigation }) {
               buttonStyle={styles.button}
               titleStyle={styles.buttonTitle}
             />
+            
             <TouchableOpacity onPress={() => {navigation.navigate('LoginScreen')}}>
               <Text style={styles.signupText}>Vous avez déjà un compte ? Se connecter</Text>
             </TouchableOpacity>

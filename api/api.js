@@ -1,6 +1,6 @@
 import axios from 'axios';
 import config from './config';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import {AsyncStorage} from '@react-native-async-storage/async-storage';
 
 
 const api = axios.create({
@@ -23,18 +23,7 @@ export const user_login = async (username, password) => {
       return error.response.data;
     }
   };
-  // export const getProfilData = async (accessToken) => {
-  //   try {
-  //     const response = await api.get('profil/', {
-  //       headers: {
-  //         Authorization: `Bearer ${accessToken}`
-  //       }
-  //     });
-  //     return response.data;
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // };
+
   export const getProfesseurById = async (id, token) => {
     try {
       const response = await api.get(`professeurs/${id}/`, {
@@ -49,5 +38,26 @@ export const user_login = async (username, password) => {
     }
   };
   
+  export const updateProfesseur = async (id, token, data) => {
+    try {
+      // Récupération des informations du professeur
+      const professeur = await getProfesseurById(id, token);
+      console.log('getting professeur ',professeur);
+      // Fusion des données existantes et des nouvelles données
+      const updatedData = { ...professeur, ...data };
+      console.log('updated data dans api.js',updatedData);
+      // Envoi de la requête PUT avec les données mises à jour
+      const response = await api.put(`professeurs/${id}/`, updatedData, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+      });
+  
+      return response.data;
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
 export default api;

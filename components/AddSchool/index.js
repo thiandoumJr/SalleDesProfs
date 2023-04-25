@@ -1,18 +1,31 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, Modal } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import styles from './styles';
+import { updateProfesseur } from '../../api/api';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const AddSchool = () => {
-  const [schools, setSchools] = useState(['Seydou Nourou Tall','Lycee de la Fosse','Birago Diop']);
+const AddSchool = ({ id, token, ecoles }) => {
+  const [schools, setSchools] = useState([]);
   const [newSchool, setNewSchool] = useState('');
   const [isModalVisible, setIsModalVisible] = useState(false);
 
-  const handleAddSchool = () => {
+  useEffect(() => {
+    setSchools(Object.values(ecoles).map((ecole) => ecole.nom));
+  }, [ecoles]);
+
+  const handleAddSchool = async () => {
     if (newSchool.trim()) {
-      setSchools([...schools, newSchool]);
+      const updatedSchools = [...schools, newSchool];
+      setSchools(updatedSchools);
       setNewSchool('');
       setIsModalVisible(false);
+      try {
+        const updatedData = { ecole_nom: newSchool };
+        await updateProfesseur(id, token, updatedData);
+      } catch (error) {
+        console.error(error);
+      }
     }
   };
 
@@ -22,24 +35,26 @@ const AddSchool = () => {
 
   return (
     <View style={styles.container}>
-         <View style={styles.header}>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <FontAwesome5 name='chalkboard-teacher' style={styles.headerIcon} />
-                <Text style={styles.headerText}>Enseigne a :</Text>
-            </View>
-            <TouchableOpacity style={styles.addButton} onPress={toggleModal}>
-                <FontAwesome5 name='plus' style={styles.addIcon} />
-            </TouchableOpacity>
+      <View style={styles.header}>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <FontAwesome5 name="chalkboard-teacher" style={styles.headerIcon} />
+          <Text style={styles.headerText}>Enseigne a :</Text>
         </View>
-    {/* ici on a la liste des ecoles ajouter */}
+        <TouchableOpacity style={styles.addButton} onPress={toggleModal}>
+          <FontAwesome5 name="plus" style={styles.addIcon} />
+        </TouchableOpacity>
+      </View>
+      {schools.length === 0 ? (
+        <Text style={styles.emptyListText}>Données vides</Text>
+      ) : (
         <View style={styles.schoolsContainer}>
-            {schools.map((school, index) => (
-                <View style={styles.schoolItem} key={index}>
-                    <Text style={styles.schoolName}>{school}</Text>
-                </View>
-            ))}
+          {schools.map((school, index) => (
+            <View style={styles.schoolItem} key={index}>
+              <Text style={styles.schoolName}>{school}</Text>
+            </View>
+          ))}
         </View>
-      {/* <SchoolList schools={schools} onDeleteSchool={handleDeleteSchool} /> */}
+      )}
       <Modal visible={isModalVisible} animationType="slide" transparent={true}>
         <View style={styles.modalContainer}>
           <View style={styles.modalContent}>
