@@ -103,7 +103,8 @@ export default class ProfilPage extends React.Component {
     return (
 <SafeAreaView style={styles.container}>
   <ScrollView horizontal={false}>
-  <View>
+   <View>
+   {/* message en cas de Modification de quelques chose */}
       {this.state.successMessage ? (
         <Text style={styles.successMessage}>{this.state.successMessage}</Text>
       ) : null}
@@ -112,11 +113,20 @@ export default class ProfilPage extends React.Component {
       ) : null}
       {/* Le reste de votre code */}
     </View>
-    {/* <View style={styles.profile}>
-      <Image source={{ uri: 'https://via.placeholder.com/150' }} style={styles.profilePicture} />
-    </View> */}
-    {/* pour changer la photo  */}
-    <ProfilePicture />
+   
+    {/* pour changer la photo et identifiant oublique */}
+    <View style={{flexDirection: 'row', alignItems: 'center'}}>
+    <View>
+      <ProfilePicture />
+    </View>
+    <View style={{marginLeft: 'auto', marginRight: 20}}>
+      <Text>Identifiant public</Text>
+      <Text style={{fontSize:20, color: 'black', fontWeight: 'bold' }}>23 233</Text>
+    </View>
+    </View>
+
+
+        {/* affichage du nom et du prenom */}
     <View style={styles.infos}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <Text style={styles.nom}>
@@ -215,10 +225,10 @@ export default class ProfilPage extends React.Component {
         </View>
       </View>
     </Modal>
-    <View style={{flexDirection:'row',alignItems:'center',marginTop:15}}>
+    <View style={{flexDirection:'column',marginTop:15,marginLeft:15 ,alignItems:'center'}}>
       <FontAwesome5 name="home" style={{marginRight:10,marginLeft:10,color:'black',fontSize:20}}/>
       <Text style={{fontWeight:'bold',fontSize:15,color:'black',fontFamily:'monospace'}}>Adresse</Text>
-      <Adresse id={id} accessToken={accessToken} adresse={adresse}/>
+      <Adresse />
     </View>
     
     <View>
