@@ -21,26 +21,41 @@ export default function LoginScreen({ navigation,route }) {
       setSuccessMessage(route.params.successMessage);
     }
   }, [route.params]);
+  // async function handleLogin() {
+  //   try {
+  //     const response = await user_login(username, password);
+  //     if (response.access) {
+  //       if (Platform.OS === 'web') {
+  //         console.log(response.id);
+  //         navigation.navigate('ProfilScreen', {itemId:response.id});
+  //       } else {
+  //         await AsyncStorage.setItem('AccessToken', response.access);
+  //         console.log(response.id);
+  //         navigation.navigate('ProfilScreen', {itemId:response.id});
+  //       }
+  //     } else {
+  //       setErrorMessage('Mot de passe ou nom d\'utilisateur incorrect'); // <-- set error message
+  //     }
+  //   } catch (error) {
+  //     console.error(error);
+  //     setErrorMessage('Une erreur est survenue. Veuillez réessayer.'); // <-- set error message
+  //   }
+  // }
   async function handleLogin() {
     try {
       const response = await user_login(username, password);
-      if (response.access) {
-        if (Platform.OS === 'web') {
-          console.log(response.id);
-          navigation.navigate('ProfilScreen', {itemId:response.id});
-        } else {
-          await AsyncStorage.setItem('AccessToken', response.access);
-          console.log(response.id);
-          navigation.navigate('ProfilScreen', {itemId:response.id});
-        }
+      if (response.token) { // <-- Vérifie si un token est retourné
+        navigation.navigate('ProfilScreen', {itemId: response.id}); // <-- Passer response.userId au lieu de response.id
       } else {
-        setErrorMessage('Mot de passe ou nom d\'utilisateur incorrect'); // <-- set error message
+        setErrorMessage('Erreur d\'authentification'); // <-- Affiche un message d'erreur si aucun token n'est retourné
       }
     } catch (error) {
       console.error(error);
-      setErrorMessage('Une erreur est survenue. Veuillez réessayer.'); // <-- set error message
+      setErrorMessage('Une erreur est survenue. Veuillez réessayer.');
     }
   }
+  
+
 
   return (
       <SafeAreaView style={styles.container}>

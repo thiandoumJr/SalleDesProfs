@@ -16,6 +16,7 @@ import { getProfesseurById } from '../../api/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { updateProfesseur } from '../../api/api';
 import Adresse from './adresse';
+import {useAsyncStorage } from '@react-native-async-storage/async-storage';
 
 export default class ProfilPage extends React.Component {
   
@@ -29,26 +30,51 @@ export default class ProfilPage extends React.Component {
       isModalVisibleNom: false,
       isModalVisibleTel: false,
       isModalVisibleBio : false,
-      prenom: '',
-      nom: '',
-      estDisponible: false,
+      first_name: '',
+      last_name: '',
+      is_available: false,
       idPublic : '',
       quartier_name: '',
-      bio : '',
+      parcours : '',
       successMessage: '',
       errorMessage: '',
       schools: [],
       adresse:'',
     };
+    this.handleSubmitBio = this.handleSubmitBio.bind(this);
+    this.updatefunction = this.updatefunction.bind(this);
   }
   async componentDidMount() {
-    const accessToken = await AsyncStorage.getItem('AccessToken');
-    const id = this.props.route.params.itemId; // Récupération de l'ID du professeur depuis les paramètres de la navigation
-    const profilData = await getProfesseurById(id, accessToken); // Appel à la fonction getProfesseurById avec le token d'authentification
+    const { getItem } = useAsyncStorage('token');
+    const id = this.props.route.params.itemId;
+    console.log('id dans',id);
+    const tokenObject = await getItem();
+    const accessToken = JSON.parse(tokenObject).token;
+    const profilData = await getProfesseurById(id, accessToken);
     console.log('profile data ',profilData);
 
     this.setState({ ...this.state, ...profilData });
-    }
+}
+async updatefunction() {
+  const { getItem } = useAsyncStorage('token');
+  const id = this.props.route.params.itemId;
+  const tokenObject = await getItem();
+  const accessToken = JSON.parse(tokenObject).token;
+  const data = this.state;
+  try {
+    const updatedProfesseur = await updateProfesseur(id, accessToken, data);
+    this.setState({ successMessage: 'Mise à jour réussie', errorMessage: '' });
+    setTimeout(() => {
+      this.setState({ successMessage: '' });
+    }, 5000); // Afficher le message de succès pendant 5 secondes
+  } catch (error) {
+    console.error(error);
+    this.setState({ successMessage: '', errorMessage: 'Erreur lors de la mise à jour' });
+    setTimeout(() => {
+      this.setState({ errorMessage: '' });
+    }, 5000); // Afficher le message d'erreur pendant 5 secondes
+  }
+}
   toggleModalNom = () => {
     this.setState({ isModalVisibleNom: !this.state.isModalVisibleNom });
   };
@@ -68,7 +94,7 @@ export default class ProfilPage extends React.Component {
 
   handleDisponibilite = () => {
     this.updatefunction();
-    this.setState({ estDisponible: !this.state.estDisponible });
+    this.setState({ is_available: !this.state.is_available });
   };
   toggleModalBio = () => {
     this.setState({ isModalVisibleBio: !this.state.isModalVisibleBio });
@@ -80,24 +106,6 @@ export default class ProfilPage extends React.Component {
   }
   
   
-  async updatefunction() {
-    const accessToken = await AsyncStorage.getItem('AccessToken');
-    const id = this.props.route.params.itemId;
-    const data = this.state;
-    try {
-      const updatedProfesseur = await updateProfesseur(id, accessToken, data);
-      this.setState({ successMessage: 'Mise à jour réussie', errorMessage: '' });
-      setTimeout(() => {
-        this.setState({ successMessage: '' });
-      }, 5000); // Afficher le message de succès pendant 5 secondes
-    } catch (error) {
-      console.error(error);
-      this.setState({ successMessage: '', errorMessage: 'Erreur lors de la mise à jour' });
-      setTimeout(() => {
-        this.setState({ errorMessage: '' });
-      }, 5000); // Afficher le message d'erreur pendant 5 secondes
-    }
-  }
   render() {
     const { id, accessToken,ecoles,adresse } = this.state;
     return (
@@ -130,7 +138,7 @@ export default class ProfilPage extends React.Component {
     <View style={styles.infos}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <Text style={styles.nom}>
-          {this.state.prenom} {this.state.nom}
+          {this.state.first_name} {this.state.last_name}
         </Text>
         <TouchableOpacity onPress={this.toggleModalNom}>
           <Feather name="edit-2" size={15} color="black" style={{ marginLeft: 10 }} />
@@ -144,12 +152,12 @@ export default class ProfilPage extends React.Component {
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <Switch
           style={{ marginLeft: 0}}
-          value={this.state.estDisponible}
+          value={this.state.is_available}
           onValueChange={this.handleDisponibilite}
           trackColor={{ false: 'red', true: '#42EB33' }}
           thumbColor={this.checked ? 'white' : 'white'}
         />
-        {this.state.estDisponible ? (
+        {this.state.is_available ? (
           <Text style={styles.disponible}>Disponible</Text>
         ) : (
           <Text style={styles.indisponible}>Indisponible</Text>
@@ -260,7 +268,7 @@ export default class ProfilPage extends React.Component {
     {/* Afficher le Bio du prof  */}
   </View>
   <View style={{ width: '100%', backgroundColor: 'white', paddingVertical: 5 ,marginBottom:20}}>
-    {this.state.bio ? <Text style={{ color: 'black', fontSize: 15, marginLeft: 10 }}>{this.state.bio}</Text> : <Text  style={styles.emptyListText}>Données vides</Text>}
+    {this.state.parcours ? <Text style={{ color: 'black', fontSize: 15, marginLeft: 10 }}>{this.state.parcours}</Text> : <Text  style={styles.emptyListText}>Données vides</Text>}
   </View>
 
   <Modal visible={this.state.isModalVisibleBio} animationType="slide" transparent={true}>
@@ -270,9 +278,9 @@ export default class ProfilPage extends React.Component {
       
       <TextInput
         style={styles.inputBio}
-        value={this.state.bio}
-        onChangeText={(text) => this.setState({ bio: text })}
-        placeholder="Bio"
+        value={this.state.parcours}
+        onChangeText={(text) => this.setState({ parcours: text })}
+        placeholder="parcours"
         multiline={true}
         numberOfLines={4}
       />

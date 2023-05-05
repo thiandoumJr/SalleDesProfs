@@ -2,32 +2,39 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, Modal } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import styles from './styles';
-import { updateProfesseur } from '../../api/api';
+import { registerEcole } from '../../api/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import {useAsyncStorage } from '@react-native-async-storage/async-storage';
+
 
 const AddSchool = ({ id, token, ecoles }) => {
   const [schools, setSchools] = useState([]);
   const [newSchool, setNewSchool] = useState('');
+  const [aliases, setAliases] = useState(''); // Ajout du state pour aliases
   const [isModalVisible, setIsModalVisible] = useState(false);
 
   useEffect(() => {
-    setSchools(Object.values(ecoles).map((ecole) => ecole.nom));
+    setSchools(ecoles.map((ecole) => ecole.nom));
   }, [ecoles]);
 
   const handleAddSchool = async () => {
     if (newSchool.trim()) {
-      const updatedSchools = [...schools, newSchool];
-      setSchools(updatedSchools);
-      setNewSchool('');
-      setIsModalVisible(false);
       try {
-        const updatedData = { ecole_nom: newSchool };
-        await updateProfesseur(id, token, updatedData);
+        const { getItem } = useAsyncStorage('token');
+        const tokenObject = await getItem();
+        const accessToken = JSON.parse(tokenObject).token ;
+        const response = await registerEcole(newSchool, aliases, accessToken); // Appel à la fonction registerEcole avec les arguments newSchool, aliases et token
+        const updatedSchools = [...schools, response.nom]; // Ajout de la nouvelle école à la liste des écoles
+        setSchools(updatedSchools);
+        setNewSchool('');
+        setAliases('');
+        setIsModalVisible(false);
       } catch (error) {
         console.error(error);
       }
     }
   };
+
 
   const toggleModal = () => {
     setIsModalVisible(!isModalVisible);
@@ -64,6 +71,12 @@ const AddSchool = ({ id, token, ecoles }) => {
               value={newSchool}
               onChangeText={(text) => setNewSchool(text)}
               placeholder="Nom de l'école"
+            />
+            <TextInput
+              style={styles.input}
+              value={aliases}
+              onChangeText={(text) => setAliases(text)}
+              placeholder="Aliases de l'école"
             />
             <View style={styles.buttonContainer}>
               <TouchableOpacity style={styles.button} onPress={toggleModal}>
