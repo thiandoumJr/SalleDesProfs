@@ -78,5 +78,45 @@ export const registerEcole = async (nom, aliases, token) => {
       console.error(error);
     }
   };
-
+  export const ajouterCours = async (nom,mensualite, visibilite, champsToutLesEnfants, plan, classes_concernees, token) => {
+    try {
+      const response = await api.post('cours/', {
+        nom,
+        mensualite,
+        visibilite,
+        champsToutLesEnfants,
+        plan,
+        classes_concernees,
+      }, {
+        headers: {
+          Authorization: `Token ${token}`
+        },
+      });
+      return response.data;
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  
+  export const ajouteClasse = async (classe, rang, aliases, token) => {
+    try {
+      console.log('donnees classe',classe,rang,aliases,token)
+      const response = await api.post('classes/create/', {
+        classe,
+        rang,
+        aliases,
+      }, {
+        headers: {
+          Authorization: `Token ${token}`
+        },
+      });
+      return response.data;
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  
+  
+  
+  
 export default api;

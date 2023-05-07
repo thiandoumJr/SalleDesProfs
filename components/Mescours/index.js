@@ -8,7 +8,7 @@ import Feather from 'react-native-vector-icons/Feather';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import Foundation from 'react-native-vector-icons/Foundation';
-
+import CustomModal from './AjoutCours';
 
 export default class MesCours extends Component {
   state = {
@@ -22,7 +22,9 @@ export default class MesCours extends Component {
       { cours: 'Chimie', type: 'en ligne', heure: '12h-14h', dispo: 'Disponible',id:'6' ,salaireMensuel :'60000' ,priseEnChargeEnfants :'non',classe : 'terminal'},
     ],
     filteredDataSource: [],
+    modalVisible: false,
   };
+  
 
   componentDidMount() {
     this.setState({
@@ -41,6 +43,11 @@ export default class MesCours extends Component {
       filteredDataSource: newData,
       search: text,
     });
+  };
+  toggleModal = () => {
+    this.setState((prevState) => ({
+      modalVisible: !prevState.modalVisible,
+    }));
   };
 
   renderItem = ({ item }) => (
@@ -118,11 +125,12 @@ export default class MesCours extends Component {
               <Text style={{ fontSize: 12, fontFamily: 'monospace', fontWeight: 'bold', color: 'black', marginLeft: -30 }}>
                 1 Disponible
               </Text>
-              <TouchableOpacity>
+              <TouchableOpacity onPress={this.toggleModal}>
                 <Text style={{ fontSize: 13, fontFamily: 'monospace', fontWeight: 'bold', color: 'black', marginRight: 10 }}>
                   Ajouter
                 </Text>
               </TouchableOpacity>
+              <CustomModal modalVisible={this.state.modalVisible} toggleModal={this.toggleModal} />
             </View>
             {/* a faire dans le flat list */}
             {/* <FlatListCours/> */}
@@ -257,7 +265,7 @@ export default class MesCours extends Component {
                   marginTop:20,
                   marginBottom:20
                 }}
-                // onPress={() => navigation.navigate('NouvellePage')}
+                onPress={this.toggleModal}
               >
                 <FontAwesome name="plus" size={20} color="black" style={{ lineHeight: 50 }} />
               </TouchableOpacity>
